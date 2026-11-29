@@ -57,3 +57,7 @@ INSERT INTO products (name, category, unit_price, stock, reorder_level) VALUES
 ('Albendazole Dewormer (500 ml)', 'Veterinary Drugs', 780.00, 20, 8),
 ('Tick Dip Acaricide (1 L)', 'Veterinary Drugs', 1100.00, 15, 5),
 ('Poultry Multivitamin (100 g)', 'Veterinary Drugs', 300.00, 5, 8);
+
+-- Application account: limited rights, this database only
+CREATE USER IF NOT EXISTS 'ndagani_app'@'localhost' IDENTIFIED BY '1234MNwk';
+GRANT SELECT, INSERT, UPDATE, DELETE ON ndagani_pos.* TO 'ndagani_app'@'localhost';

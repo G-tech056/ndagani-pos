@@ -58,6 +58,11 @@ INSERT INTO products (name, category, unit_price, stock, reorder_level) VALUES
 ('Tick Dip Acaricide (1 L)', 'Veterinary Drugs', 1100.00, 15, 5),
 ('Poultry Multivitamin (100 g)', 'Veterinary Drugs', 300.00, 5, 8);
 
+INSERT INTO users (username, password_hash, role) VALUES
+('cashier', '600000:vchJ4XzEo5hDahO4BrCXyg==:vW4ED2CUA2rCdeZ2rh5wIAqW28GaVib0MTkGoJSm0vQ=', 'CASHIER'),
+('supervisor', '600000:2B34lAzEHT4ZcjRsoUOVBA==:tDhS8Jx1mKKEsdb6freEe6zcc1YvKiF54xoaZljPXOQ=', 'SUPERVISOR'),
+('admin', '600000:XtkBXIjuaL7fKqlEbQhRtQ==:0c7IdjTEhN2ntfuT4LXhMWRG33MwLlKFf/E4uLJZ32I=', 'ADMIN');
+
 -- Application account: limited rights, this database only
 CREATE USER IF NOT EXISTS 'ndagani_app'@'localhost' IDENTIFIED BY '1234MNwk';
 GRANT SELECT, INSERT, UPDATE, DELETE ON ndagani_pos.* TO 'ndagani_app'@'localhost';

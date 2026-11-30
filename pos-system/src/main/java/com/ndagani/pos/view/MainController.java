@@ -1,5 +1,6 @@
 package com.ndagani.pos.view;
 
+import com.ndagani.pos.backoffice.BackOfficeApp;
 import com.ndagani.pos.model.Role;
 import com.ndagani.pos.model.User;
 import java.io.IOException;
@@ -69,7 +70,7 @@ public class MainController {
 
     @FXML
     private void handleBackOffice() {
-        infoLabel.setText("The back office is built in a later step.");
+         BackOfficeApp.open();
     }
 
     /** Returns to the login screen. */

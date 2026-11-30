@@ -20,6 +20,8 @@ public class MainController {
     @FXML private MenuItem syncItem;
     @FXML private MenuItem backOfficeItem;
 
+    private User currentUser;
+
     /**
      * Receives the logged-in user and enables only the menu items that the
      * user's role may use: cashiers sell; supervisors also view stock and
@@ -29,6 +31,7 @@ public class MainController {
      * @param user the user who has just logged in
      */
     void initData(User user) {
+        this.currentUser = user;
         boolean cashier = user.role() == Role.CASHIER;
         stockItem.setDisable(cashier);
         syncItem.setDisable(cashier);
@@ -37,9 +40,21 @@ public class MainController {
                 + " (" + user.role() + ")");
     }
 
+    /** Opens the sales screen in its own window. */
     @FXML
     private void handleNewSale() {
-        infoLabel.setText("The sales screen is built in a later step.");
+        try {
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("sales.fxml"));
+            Parent root = loader.load();
+            SalesController controller = loader.getController();
+            controller.initData(currentUser);
+            Stage stage = new Stage();
+            stage.setTitle("New Sale - " + currentUser.username());
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            infoLabel.setText("Could not open the sales screen: " + e.getMessage());
+        }
     }
 
     @FXML

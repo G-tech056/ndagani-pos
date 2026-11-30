@@ -1,0 +1,7 @@
+/* Red border while the quantity typed is not valid */
+.text-field.invalid {
+    -fx-border-color: red;
+    -fx-border-width: 2;
+    -fx-text-box-border: red;
+    -fx-focus-color: red;
+}

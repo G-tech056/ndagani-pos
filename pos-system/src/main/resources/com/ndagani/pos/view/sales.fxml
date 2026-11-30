@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="920" prefHeight="580" xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@sales.css" fx:controller="com.ndagani.pos.view.SalesController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search products by name or category"
+                   onAction="#handleSearch" HBox.hgrow="ALWAYS"/>
+        <Button text="Search" onAction="#handleSearch"/>
+        <Button text="Show all" onAction="#handleShowAll"/>
+        <ProgressIndicator fx:id="progress" visible="false" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <HBox spacing="10" VBox.vgrow="ALWAYS">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Products" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="Name" prefWidth="220"/>
+                    <TableColumn fx:id="categoryColumn" text="Category" prefWidth="110"/>
+                    <TableColumn fx:id="priceColumn" text="Price" prefWidth="100"/>
+                    <TableColumn fx:id="stockColumn" text="Stock" prefWidth="60"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Quantity:"/>
+                <TextField fx:id="quantityField" prefWidth="80" promptText="e.g. 2"/>
+                <Button fx:id="addButton" text="Add to cart" onAction="#handleAdd"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Cart" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="cartNameColumn" text="Product" prefWidth="210"/>
+                    <TableColumn fx:id="cartQuantityColumn" text="Qty" prefWidth="50"/>
+                    <TableColumn fx:id="cartTotalColumn" text="Line total" prefWidth="110"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Remove selected line" onAction="#handleRemove"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label fx:id="totalLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Button fx:id="checkoutButton" text="Checkout" onAction="#handleCheckout"/>
+        <Label fx:id="statusLabel"/>
+    </HBox>
+</VBox>

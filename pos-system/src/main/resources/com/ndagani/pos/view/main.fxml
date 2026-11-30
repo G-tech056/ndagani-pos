@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="800" prefHeight="500" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ndagani.pos.view.MainController">
+    <top>
+        <MenuBar>
+            <Menu text="Sales">
+                <MenuItem fx:id="newSaleItem" text="New Sale" onAction="#handleNewSale"/>
+            </Menu>
+            <Menu text="Stock">
+                <MenuItem fx:id="stockItem" text="View Stock Levels" onAction="#handleStock"/>
+            </Menu>
+            <Menu text="Head Office">
+                <MenuItem fx:id="syncItem" text="Sync with Head Office" onAction="#handleSync"/>
+            </Menu>
+            <Menu text="Administration">
+                <MenuItem fx:id="backOfficeItem" text="Open Back Office" onAction="#handleBackOffice"/>
+            </Menu>
+            <Menu text="Account">
+                <MenuItem text="Log out" onAction="#handleLogout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <Label fx:id="infoLabel" wrapText="true"/>
+    </center>
+</BorderPane>

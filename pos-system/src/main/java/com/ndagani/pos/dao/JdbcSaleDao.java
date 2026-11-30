@@ -1,5 +1,9 @@
 package com.ndagani.pos.dao;
 
+import com.ndagani.pos.model.Product;
+import com.ndagani.pos.model.ProductSales;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import com.ndagani.pos.model.Sale;
 import com.ndagani.pos.model.SaleItem;
 import java.sql.Connection;
@@ -95,5 +99,22 @@ public class JdbcSaleDao implements SaleDao {
             }
         }
         return "Not enough stock for product " + item.productId();
+    }
+       @Override
+    public ProductSales productSalesOn(Product product, LocalDate date) throws SQLException {
+        String sql = "SELECT COALESCE(SUM(si.quantity), 0), COALESCE(SUM(si.line_total), 0) "
+                   + "FROM sale_items si JOIN sales s ON s.sale_id = si.sale_id "
+                   + "WHERE si.product_id = ? AND s.sale_time >= ? AND s.sale_time < ?";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, product.id());
+            ps.setTimestamp(2, Timestamp.valueOf(date.atStartOfDay()));
+            ps.setTimestamp(3, Timestamp.valueOf(date.plusDays(1).atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                BigDecimal amount = rs.getBigDecimal(2);
+                return new ProductSales(product.name(), rs.getInt(1), amount);
+            }
+        }
     }
 }

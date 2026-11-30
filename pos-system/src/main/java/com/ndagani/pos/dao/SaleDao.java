@@ -1,7 +1,10 @@
 package com.ndagani.pos.dao;
 
+import com.ndagani.pos.model.Product;
+import com.ndagani.pos.model.ProductSales;
 import com.ndagani.pos.model.Sale;
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 /** Data access for the sales and sale_items tables. */
 public interface SaleDao {
@@ -18,4 +21,14 @@ public interface SaleDao {
      * @throws SQLException               if the database fails
      */
     int saveSale(Sale sale) throws SQLException, InsufficientStockException;
+
+    /**
+     * Totals what one product sold on one day.
+     *
+     * @param product the product to report on
+     * @param date    the day to report on
+     * @return the quantity sold and the amount earned (both zero if nothing sold)
+     * @throws SQLException if the database cannot be read
+     */
+    ProductSales productSalesOn(Product product, LocalDate date) throws SQLException;
 }

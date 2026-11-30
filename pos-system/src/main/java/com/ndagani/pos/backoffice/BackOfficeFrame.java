@@ -76,8 +76,7 @@ public class BackOfficeFrame extends JFrame {
 
         JMenu reports = new JMenu("Reports");
         JMenuItem dailySales = new JMenuItem("Daily Sales Report...");
-        dailySales.addActionListener(e -> JOptionPane.showMessageDialog(this,
-                "The daily sales report is built in the next step."));
+          dailySales.addActionListener(e -> new DailySalesReportDialog(this).setVisible(true));
         reports.add(dailySales);
 
         bar.add(file);

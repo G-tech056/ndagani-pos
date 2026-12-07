@@ -5,6 +5,7 @@ import com.ndagani.pos.model.ProductSales;
 import com.ndagani.pos.model.Sale;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.math.BigDecimal;
 
 /** Data access for the sales and sale_items tables. */
 public interface SaleDao {
@@ -31,4 +32,13 @@ public interface SaleDao {
      * @throws SQLException if the database cannot be read
      */
     ProductSales productSalesOn(Product product, LocalDate date) throws SQLException;
+    
+      /**
+     * Totals every sale made on one day.
+     *
+     * @param date the day to total
+     * @return the sum of the sales totals (zero if there were none)
+     * @throws SQLException if the database cannot be read
+     */
+    BigDecimal totalOn(LocalDate date) throws SQLException;
 }

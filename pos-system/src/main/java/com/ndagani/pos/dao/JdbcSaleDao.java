@@ -117,4 +117,18 @@ public class JdbcSaleDao implements SaleDao {
             }
         }
     }
+     @Override
+    public BigDecimal totalOn(LocalDate date) throws SQLException {
+        String sql = "SELECT COALESCE(SUM(total), 0) FROM sales "
+                   + "WHERE sale_time >= ? AND sale_time < ?";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setTimestamp(1, Timestamp.valueOf(date.atStartOfDay()));
+            ps.setTimestamp(2, Timestamp.valueOf(date.plusDays(1).atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getBigDecimal(1);
+            }
+        }
+    }
 }

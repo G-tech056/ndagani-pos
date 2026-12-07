@@ -16,7 +16,8 @@ public class JdbcProductDao implements ProductDao {
 
     private static final String COLUMNS =
             "product_id, name, category, unit_price, stock, reorder_level";
-
+    
+     /** {@inheritDoc} */
     @Override
     public List<Product> findAll() throws SQLException {
         return query("SELECT " + COLUMNS + " FROM products ORDER BY name");

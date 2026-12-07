@@ -22,13 +22,15 @@ public class HeadOfficeServiceImpl extends UnicastRemoteObject implements HeadOf
     public HeadOfficeServiceImpl() throws RemoteException {
         super();
     }
-
+    
+     /** {@inheritDoc} */
     @Override
     public List<PriceUpdate> getPriceUpdates() throws RemoteException {
         System.out.println("A shop asked for price updates: sending " + updates.size());
         return updates;
     }
-
+    
+     /** {@inheritDoc} */
     @Override
     public void submitDailyTotal(String branchCode, LocalDate date, double total)
             throws RemoteException {

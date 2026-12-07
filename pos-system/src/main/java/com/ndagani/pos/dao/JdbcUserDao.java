@@ -10,7 +10,8 @@ import java.util.Optional;
 
 /** JDBC implementation of {@link UserDao}. */
 public class JdbcUserDao implements UserDao {
-
+    
+     /** {@inheritDoc} */
     @Override
     public Optional<User> findByUsername(String username) throws SQLException {
         String sql = "SELECT user_id, username, password_hash, role "

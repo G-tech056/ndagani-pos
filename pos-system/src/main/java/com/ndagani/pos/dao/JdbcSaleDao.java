@@ -15,7 +15,8 @@ import java.sql.Timestamp;
 
 /** JDBC implementation of {@link SaleDao}. Every query is a PreparedStatement. */
 public class JdbcSaleDao implements SaleDao {
-
+    
+     /** {@inheritDoc} */
     @Override
     public int saveSale(Sale sale) throws SQLException, InsufficientStockException {
         try (Connection con = DatabaseConnection.getConnection()) {
@@ -100,6 +101,8 @@ public class JdbcSaleDao implements SaleDao {
         }
         return "Not enough stock for product " + item.productId();
     }
+    
+     /** {@inheritDoc} */
        @Override
     public ProductSales productSalesOn(Product product, LocalDate date) throws SQLException {
         String sql = "SELECT COALESCE(SUM(si.quantity), 0), COALESCE(SUM(si.line_total), 0) "
@@ -117,6 +120,8 @@ public class JdbcSaleDao implements SaleDao {
             }
         }
     }
+    
+     /** {@inheritDoc} */
      @Override
     public BigDecimal totalOn(LocalDate date) throws SQLException {
         String sql = "SELECT COALESCE(SUM(total), 0) FROM sales "
